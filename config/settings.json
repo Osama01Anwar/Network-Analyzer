@@ -1,0 +1,73 @@
+{
+    "application": {
+        "name": "Windows Network Analyzer",
+        "version": "1.0.0",
+        "theme": "dark"
+    },
+    "monitor": {
+        "interval_seconds": 1.0,
+        "history_size": 3600,
+        "autostart": false
+    },
+    "dashboard": {
+        "refresh_per_second": 1.0,
+        "event_log_lines": 12,
+        "show_devices": true,
+        "show_speedtest": true
+    },
+    "connection": {
+        "ping_host": "8.8.8.8",
+        "ping_count": 4,
+        "timeout_seconds": 5,
+        "connectivity_url": "https://clients3.google.com/generate_204",
+        "public_ip_url": "https://ipapi.co/json/",
+        "public_ip_cache_seconds": 300
+    },
+    "wifi": {
+        "backend": "netsh",
+        "scan_timeout_seconds": 8,
+        "auto_refresh_seconds": 15
+    },
+    "scanner": {
+        "timeout_seconds": 1.0,
+        "max_workers": 64,
+        "default_ports": [
+            21, 22, 23, 25, 53, 80, 110, 139, 143,
+            443, 445, 587, 993, 995, 3306, 3389, 5432, 8080
+        ],
+        "resolve_hostnames": true,
+        "vendor_lookup": true
+    },
+    "speedtest": {
+        "enabled": true,
+        "history_size": 100,
+        "auto_select_server": true
+    },
+    "listeners": {
+        "adapter_interval_seconds": 5.0,
+        "connection_interval_seconds": 5.0,
+        "internet_interval_seconds": 10.0,
+        "signal_interval_seconds": 5.0,
+        "profile_interval_seconds": 30.0,
+        "bandwidth_interval_seconds": 1.0,
+        "dns_interval_seconds": 30.0,
+        "gateway_interval_seconds": 15.0
+    },
+    "alerts": {
+        "enabled": true,
+        "desktop_notifications": true,
+        "cooldown_seconds": 60,
+        "max_history": 500
+    },
+    "export": {
+        "default_format": "json",
+        "directory": "exports",
+        "timestamp_filenames": true
+    },
+    "plugins": {
+        "enabled": true,
+        "geoip": true,
+        "vendor_lookup": true,
+        "notifications": true
+    }
+}

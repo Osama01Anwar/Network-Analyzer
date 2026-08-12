@@ -1,0 +1,161 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-analyzer"
+version = "1.0.0"
+description = "Professional Windows Network Analyzer"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Osama Anwar" }]
+keywords = ["network", "windows", "wifi", "monitoring", "diagnostics"]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking :: Monitoring",
+]
+
+# NOTE: `netifaces` is deliberately absent. It publishes no wheels for
+# Python 3.12+ and needs a C toolchain. psutil + WMI + the IP Helper API
+# (services/windows_api.py) cover everything it provided.
+dependencies = [
+    "psutil>=7.0.0",
+    "WMI>=1.5.1",
+    "pywin32>=308",
+    "comtypes>=1.4.8",
+    "pywifi>=1.1.12",
+    "scapy>=2.6.1",
+    "requests>=2.32.3",
+    "speedtest-cli>=2.1.3",
+    "pandas>=2.2.3",
+    "numpy>=2.1.0",
+    "pydantic>=2.10.0",
+    "loguru>=0.7.3",
+    "openpyxl>=3.1.5",
+    "reportlab>=4.2.5",
+    "jinja2>=3.1.5",
+    "matplotlib>=3.9.0",
+    "rich>=13.9.4",
+    "tabulate>=0.9.0",
+    "colorama>=0.4.6",
+    "watchdog>=6.0.0",
+    "typing_extensions>=4.12.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "black>=24.10.0",
+    "isort>=5.13.2",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[project.scripts]
+network-analyzer = "main:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "core",
+    "models",
+    "monitoring",
+    "plugins",
+    "reports",
+    "services",
+    "ui",
+    "utils",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: isolated tests with all I/O mocked",
+    "integration: tests that touch real OS or network state",
+    "admin: tests that require Administrator privileges",
+]
+
+[tool.coverage.run]
+source = ["core", "models", "monitoring", "plugins", "reports", "services", "ui", "utils"]
+omit = ["*/tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Rust binary, so it cannot write a cache under a Controlled Folder
+# Access protected directory. See README troubleshooting.
+cache-dir = "~/.cache/ruff-network-analyzer"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "SIM",  # simplify
+    "RET",  # return consistency
+    "ARG",  # unused arguments
+    "PTH",  # prefer pathlib
+]
+
+ignore = [
+    # This is a local desktop tool. Timestamps are displayed to the user
+    # in their own local time; forcing tz-aware datetimes everywhere adds
+    # noise without changing behaviour.
+    "DTZ",
+    # The codebase targets 3.12 but keeps the classic TypeVar spelling
+    # for consistency across ~150 files.
+    "UP047",
+    # Long explanatory comments and docstring lines are deliberate.
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests legitimately re-import, shadow fixtures, and assert on privates.
+"tests/*" = ["ARG", "B011", "F811"]
+# Package exports are re-exported by design.
+"**/__init__.py" = ["F401"]
+# Watchers override describe()/on_change()/changed() from BaseWatcher.
+# The signature is the contract, so a subclass that happens not to need
+# `previous` must still accept it. Renaming it to `_previous` would break
+# any caller passing by keyword.
+"monitoring/*" = ["ARG002"]
+# Subcommands are dispatched uniformly as handler(args); one that takes
+# no options still has to accept the namespace.
+"main.py" = ["ARG001"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = ["\\.venv", "build"]

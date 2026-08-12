@@ -1,0 +1,10 @@
+{
+    "level": "INFO",
+    "console": true,
+    "console_level": "INFO",
+    "rotation": "10 MB",
+    "retention": "30 days",
+    "compression": "zip",
+    "backtrace": true,
+    "diagnose": false
+}

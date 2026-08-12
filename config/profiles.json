@@ -1,0 +1,43 @@
+{
+    "active": "default",
+    "profiles": {
+        "default": {
+            "description": "Balanced settings for everyday use.",
+            "monitor": {
+                "interval_seconds": 1.0
+            },
+            "scanner": {
+                "timeout_seconds": 1.0,
+                "max_workers": 64
+            }
+        },
+        "diagnostic": {
+            "description": "Aggressive sampling for troubleshooting a live fault.",
+            "monitor": {
+                "interval_seconds": 0.5,
+                "history_size": 7200
+            },
+            "scanner": {
+                "timeout_seconds": 2.0,
+                "max_workers": 128
+            },
+            "listeners": {
+                "internet_interval_seconds": 5.0
+            }
+        },
+        "low_impact": {
+            "description": "Minimal sampling for battery or metered connections.",
+            "monitor": {
+                "interval_seconds": 5.0,
+                "history_size": 720
+            },
+            "scanner": {
+                "timeout_seconds": 0.5,
+                "max_workers": 16
+            },
+            "speedtest": {
+                "enabled": false
+            }
+        }
+    }
+}

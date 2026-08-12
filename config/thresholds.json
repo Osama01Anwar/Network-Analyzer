@@ -1,0 +1,55 @@
+{
+    "cpu_percent": {
+        "warning": 75.0,
+        "critical": 90.0
+    },
+    "memory_percent": {
+        "warning": 80.0,
+        "critical": 92.0
+    },
+    "disk_percent": {
+        "warning": 85.0,
+        "critical": 95.0
+    },
+    "latency_ms": {
+        "warning": 100.0,
+        "critical": 250.0
+    },
+    "packet_loss_percent": {
+        "warning": 2.0,
+        "critical": 10.0
+    },
+    "jitter_ms": {
+        "warning": 30.0,
+        "critical": 60.0
+    },
+    "wifi_signal_percent": {
+        "warning": 40.0,
+        "critical": 20.0,
+        "direction": "below"
+    },
+    "wifi_rssi_dbm": {
+        "warning": -70.0,
+        "critical": -80.0,
+        "direction": "below"
+    },
+    "network_utilization_percent": {
+        "warning": 80.0,
+        "critical": 95.0
+    },
+    "bandwidth_mbps": {
+        "download_warning": 5.0,
+        "upload_warning": 1.0,
+        "direction": "below"
+    },
+    "adapter": {
+        "alert_on_disconnect": true,
+        "alert_on_ip_change": true,
+        "alert_on_gateway_change": true,
+        "alert_on_dns_change": true
+    },
+    "internet": {
+        "alert_on_loss": true,
+        "consecutive_failures_before_alert": 2
+    }
+}
